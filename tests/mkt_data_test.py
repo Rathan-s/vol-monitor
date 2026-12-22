@@ -1,7 +1,6 @@
 import datetime
 import json
 import os
-from pathlib import Path
 
 import httpx
 import pytest
