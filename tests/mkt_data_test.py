@@ -20,14 +20,13 @@ def test_invalid():
         get_currency_option_data("ABCDEFHSJKKA")
 
 
-def test_save():
+def test_save(tmp_path):
     time = datetime.datetime.now(datetime.UTC)
     currency = "BTC"
     data = "Test text"
-    root = Path("./data/raw/")
+    root = tmp_path
     save_raw_data(currency=currency, root=root, data=data, time=time)
     path = root / f"{currency}-{time:%Y-%m-%d_%H:%M:%S}.txt"
     assert os.path.exists(path)
     with open(path, "r") as file:
         assert data == file.read()
-    os.remove(path)
