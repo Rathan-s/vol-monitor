@@ -1,7 +1,7 @@
 import pytest
 
 from vol_monitor.option_type import OptionType
-from vol_monitor.ticker_data import option_type
+from vol_monitor.ticker_analysis import option_type
 
 
 def test_call():
