@@ -23,7 +23,15 @@ def test_OptionData_equality():
     assert option_BTC != option_ETH
 
 
-def test_BadName():
-    BTC_bad = "BTC-26MAR27-foo-100000-P"
+badnames = (
+    "BTC-26MAR27-foo-100000-P",
+    "-26MAR27-100000-C",
+    "BTC-26MAR27-0-P",
+    "BTC-26MAR27-100000-X",
+)
+
+
+@pytest.mark.parametrize("ticker", badnames)
+def test_BadName(ticker: str):
     with pytest.raises(ValueError):
-        OptionData.from_ticker(BTC_bad)
+        OptionData.from_ticker(ticker=ticker)
