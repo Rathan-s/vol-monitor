@@ -1,4 +1,5 @@
 import datetime
+import math
 
 from .option_type import OptionType
 
@@ -40,10 +41,7 @@ def get_strike(ticker: str) -> float:
     split = ticker.split("-")
     if len(split) < 3:
         raise ValueError("Ticker is not parsable")
-    strike = split[2]
-    if strike == "nan" or strike == "inf":
-        raise ValueError("Strike must be finite")
     strike = float(split[2])
-    if strike <= 0:
-        raise ValueError("Strike must be positive")
+    if strike <= 0 or math.isnan(strike) or math.isinf(strike):
+        raise ValueError("Strike must be positive and finite")
     return strike

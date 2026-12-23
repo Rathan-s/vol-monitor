@@ -28,6 +28,8 @@ badnames = (
     "-26MAR27-100000-C",
     "BTC-26MAR27-0-P",
     "BTC-26MAR27-100000-X",
+    "BTC-26MAR27-nan-P",
+    "BTC-26MAR27-inf-X",
 )
 
 
