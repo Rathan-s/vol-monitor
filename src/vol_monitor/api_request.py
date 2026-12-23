@@ -19,3 +19,11 @@ def save_raw_data(
     file_path = root / f"{currency}-{time:%Y-%m-%d_%H:%M:%S}.txt"
     with open(file_path, "w") as file:
         file.write(data)
+
+
+if __name__ == "__main__":
+    save_raw_data(
+        "BTC",
+        Path("/home/rathan/projects/vol-monitor/data/raw"),
+        *get_currency_option_data("BTC"),
+    )
