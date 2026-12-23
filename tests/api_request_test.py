@@ -5,7 +5,7 @@ import os
 import httpx
 import pytest
 
-from vol_monitor.mkt_data import get_currency_option_data, save_raw_data
+from vol_monitor.api_request import get_currency_option_data, save_raw_data
 
 
 def test_valid():
