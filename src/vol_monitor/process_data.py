@@ -11,11 +11,15 @@ def get_raw_data(file_path: Path) -> Any:
     return data["result"]
 
 
-def parse_data(options: list[dict[str, Any]]) -> list[MarketData]:
+def parse_data(
+    options: list[dict[str, Any]],
+) -> tuple[list[MarketData], list[tuple[dict[str, Any], str]]]:
     output_list = []
+    bad_rows = []
     for option in options:
         ticker = option.get("instrument_name", None)
         if ticker is None:
+            bad_rows.append((option, "Missing Ticker"))
             continue
 
         def to_float(x: str | None) -> float | None:
@@ -24,15 +28,16 @@ def parse_data(options: list[dict[str, Any]]) -> list[MarketData]:
         mid = to_float(option.get("mid_price", None))
         bid = to_float(option.get("bid_price", None))
         ask = to_float(option.get("ask_price", None))
+        last = to_float(option.get("last", None))
         if mid is None and bid is not None and ask is not None:
             mid = (bid + ask) / 2
-        last = to_float(option.get("last", None))
-        try:
-            temp = MarketData(ticker, bid, ask, last, mid)
-            output_list.append(temp)
-        except ValueError:
+        if any(x is None for x in (mid, bid, ask)):
+            bad_rows.append((option, "Missing bid,ask or mid prices"))
             continue
-    return output_list
+        output_list.append(
+            MarketData(ticker=ticker, bid=bid, ask=ask, last_price=last, mid_price=mid)  # type:ignore
+        )
+    return output_list, bad_rows
 
 
 if __name__ == "__main__":
