@@ -5,7 +5,7 @@ from vol_monitor.option_data import OptionData
 
 
 def test_valid_construction():
-    obj = MarketData("BTC-26MAR27-100000-P", 10, 20, 9090, 15)
+    obj = MarketData.construct("BTC-26MAR27-100000-P", 10, 20, 9090, 15)
     assert obj.option_data == OptionData.from_ticker("BTC-26MAR27-100000-P")
     assert obj.bid == 10
     assert obj.ask == 20
@@ -15,13 +15,15 @@ def test_valid_construction():
 
 invalid_objects = (
     ("BTC-26MAR27-100000-X", 10, 20, 9090, 15),
-    ("BTC-26MAR27-100000-P", 20, 20, 9090, 15),
     ("BTC-26MAR27-100000-P", 10, 20, 9090, 25),
-    ("BTC-26MAR27-100000-P", 10, 20, 9090, None),
+    ("BTC-26MAR27-100000-P", 19, 20, 9090, 20),
+    ("BTC-26MAR27-100000-P", None, None, 9090, None),
 )
 
 
 @pytest.mark.parametrize("ticker,bid,ask,last,mid", invalid_objects)
 def test_invalid_construction(ticker, bid, ask, last, mid):
     with pytest.raises(ValueError):
-        MarketData(ticker=ticker, bid=bid, ask=ask, last_price=last, mid_price=mid)
+        MarketData.construct(
+            ticker=ticker, bid_price=bid, ask_price=ask, last_price=last, mid_price=mid
+        )

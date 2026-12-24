@@ -5,6 +5,10 @@ from typing import Any
 from .market_data import MarketData
 
 
+class BrokenQuoteException(Exception):
+    pass
+
+
 def get_raw_data(file_path: Path) -> Any:
     with open(file_path, "r") as file:
         data = json.load(file)
@@ -13,13 +17,13 @@ def get_raw_data(file_path: Path) -> Any:
 
 def parse_data(
     options: list[dict[str, Any]],
-) -> tuple[list[MarketData], list[tuple[dict[str, Any], str]]]:
+) -> tuple[list[MarketData], list[tuple[dict[str, Any], BrokenQuoteException]]]:
     output_list = []
     bad_rows = []
     for option in options:
         ticker = option.get("instrument_name", None)
         if ticker is None:
-            bad_rows.append((option, "Missing Ticker"))
+            bad_rows.append((option, BrokenQuoteException("Missing Ticker")))
             continue
 
         def to_float(x: str | None) -> float | None:
@@ -32,11 +36,21 @@ def parse_data(
         if mid is None and bid is not None and ask is not None:
             mid = (bid + ask) / 2
         if any(x is None for x in (mid, bid, ask)):
-            bad_rows.append((option, "Missing bid,ask or mid prices"))
+            bad_rows.append(
+                (option, BrokenQuoteException("Missing bid,ask or mid prices"))
+            )
             continue
-        output_list.append(
-            MarketData(ticker=ticker, bid=bid, ask=ask, last_price=last, mid_price=mid)  # type:ignore
-        )
+        try:
+            temp = MarketData.construct(
+                ticker=ticker,
+                bid_price=bid,
+                ask_price=ask,
+                last_price=last,
+                mid_price=mid,
+            )
+            output_list.append(temp)
+        except Exception as e:  # noqa: BLE001
+            bad_rows.append((option, BrokenQuoteException(e)))
     return output_list, bad_rows
 
 

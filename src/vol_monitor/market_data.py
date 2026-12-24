@@ -1,33 +1,41 @@
+from dataclasses import dataclass
+
 from .option_data import OptionData
 
 
+@dataclass(frozen=True)
 class MarketData:
-    def __init__(
-        self,
-        ticker: str,
-        bid: float,
-        ask: float,
-        last_price: float | None,
-        mid_price: float,
-    ) -> None:
-        self.option_data = OptionData.from_ticker(ticker=ticker)
-        self.currency = self.option_data.currency
-        self.expiry = self.option_data.expiry
-        self.strike = self.option_data.strike
-        self.option_type = self.option_data.option_type
-        if bid >= ask:
-            raise ValueError("Bid must be less than ask.")
-        if not (bid < mid_price < ask):
-            raise ValueError("Mid price must be strictly between bid and ask.SSSS")
-        self.bid = bid
-        self.ask = ask
-        self.last_price = last_price
-        self.mid_price = mid_price
+    option_data: OptionData
+    bid: float | None
+    ask: float | None
+    last_price: float | None
+    mid_price: float | None
 
-    def __eq__(self, other):
-        if not other.isinstance(MarketData):
-            return False
-        return all(
-            getattr(self, x, None) == getattr(other, x, None)
-            for x in ("option_data", "bid", "ask", "last_price", "mid_price")
-        )
+    @classmethod
+    def construct(
+        cls,
+        ticker: str,
+        bid_price: float | None,
+        ask_price: float | None,
+        last_price: float | None,
+        mid_price: float | None,
+    ) -> "MarketData":
+        option = OptionData.from_ticker(ticker=ticker)
+        return cls(option, bid_price, ask_price, last_price, mid_price)
+
+    def __post_init__(self) -> None:
+        if self.bid is None and self.ask is None and self.mid_price is None:
+            raise ValueError("Atleast one of mid, ask and bid must be a valid value")
+        if (
+            isinstance(self.bid, float | int)
+            and isinstance(self.ask, float | int)
+            and self.bid >= self.ask
+        ):
+            raise ValueError("Bid must be less than ask.")
+        if (
+            isinstance(self.bid, float | int)
+            and isinstance(self.ask, float | int)
+            and isinstance(self.mid_price, float | int)
+            and not (self.bid < self.mid_price < self.ask)
+        ):
+            raise ValueError("Mid price must be strictly between bid and ask")
