@@ -10,8 +10,13 @@ class BrokenQuoteException(Exception):
 
 
 def get_raw_data(file_path: Path) -> Any:
-    with open(file_path, "r") as file:
-        data = json.load(file)
+    try:
+        with open(file_path, "r") as file:
+            data = json.load(file)
+        if not data:
+            raise BrokenQuoteException("No quotes in file")
+    except (json.decoder.JSONDecodeError, TypeError) as e:
+        raise BrokenQuoteException(e)
     return data["result"]
 
 
@@ -29,18 +34,13 @@ def parse_data(
         def to_float(x: str | None) -> float | None:
             return float(x) if x is not None else None
 
-        mid = to_float(option.get("mid_price", None))
-        bid = to_float(option.get("bid_price", None))
-        ask = to_float(option.get("ask_price", None))
-        last = to_float(option.get("last", None))
-        if mid is None and bid is not None and ask is not None:
-            mid = (bid + ask) / 2
-        if any(x is None for x in (mid, bid, ask)):
-            bad_rows.append(
-                (option, BrokenQuoteException("Missing bid,ask or mid prices"))
-            )
-            continue
         try:
+            mid = to_float(option.get("mid_price", None))
+            bid = to_float(option.get("bid_price", None))
+            ask = to_float(option.get("ask_price", None))
+            last = to_float(option.get("last", None))
+            if mid is None and bid is not None and ask is not None:
+                mid = (bid + ask) / 2
             temp = MarketData.construct(
                 ticker=ticker,
                 bid_price=bid,
@@ -49,7 +49,7 @@ def parse_data(
                 mid_price=mid,
             )
             output_list.append(temp)
-        except Exception as e:  # noqa: BLE001
+        except ValueError as e:
             bad_rows.append((option, BrokenQuoteException(e)))
     return output_list, bad_rows
 

@@ -1,0 +1,26 @@
+{
+  "jsonrpc": "2.0",
+  "result": [
+    {
+      "instrument_name": "BTC-26MAR27-82000-C",
+      "bid_price": 0.005,
+      "ask_price": 0.006,
+      "last": 0.007,
+      "mid_price": 0.0055
+    },
+    {
+      "instrument_name": "BTC-24DEC26-42000-P",
+      "bid_price": null,
+      "ask_price": 0.0002,
+      "last": 0.0002,
+      "mid_price": null
+    },
+    {
+      "instrument_name": "BTC-25JUN27-foo-C",
+      "bid_price": 0.0125,
+      "ask_price": 0.0135,
+      "last": 0.011,
+      "mid_price": 0.013
+    }
+  ]
+}
