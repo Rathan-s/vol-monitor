@@ -13,7 +13,7 @@ def get_raw_data(file_path: Path) -> Any:
     try:
         with open(file_path, "r") as file:
             data = json.load(file)
-        if not data.get("results", None):
+        if not data.get("result", None):
             raise BrokenQuoteException("No valid quotes in file")
     except (json.decoder.JSONDecodeError, TypeError) as e:
         raise BrokenQuoteException(e)
