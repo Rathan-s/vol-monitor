@@ -28,8 +28,7 @@ def snap(
     root: Path = Path(__file__).parents[2] / "data/raw",
 ) -> None:
     if not root.exists():
-        logger.error("Target directory does not exits")
-        raise typer.Exit(code=2)
+        root.mkdir(parents=True, exist_ok=True)
     try:
         data, fetch_time = get_currency_option_data(currency=currency.upper())
         json_data = json.loads(data)
