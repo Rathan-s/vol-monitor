@@ -1,7 +1,6 @@
 import json
 import logging
 from pathlib import Path
-from typing import Any
 
 import pandas as pd
 import typer
@@ -54,10 +53,10 @@ def show(
         good_rows, bad_rows = parse_data(data)
     except BrokenQuoteException as e:
         logger.error(e)
-        raise typer.Exit(code=1)
+        raise typer.Exit(code=2)
     if not good_rows:
         logger.error(BrokenQuoteException("No good rows in parsed data"))
-        raise typer.Exit(code=1)
+        raise typer.Exit(code=3)
     logger.info(
         f"Number of good rows: {len(good_rows)}, Number of bad rows: {len(bad_rows)}"
     )

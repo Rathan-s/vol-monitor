@@ -5,7 +5,7 @@ import pytest
 from vol_monitor.market_data import MarketData
 from vol_monitor.process_data import BrokenQuoteException, get_raw_data, parse_data
 
-test_dir = Path(__file__).parent
+test_dir = Path(__file__).parent / "test_data"
 
 
 def test_get_raw_data():
