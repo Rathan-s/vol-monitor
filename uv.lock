@@ -744,13 +744,13 @@ source = { editable = "." }
 dependencies = [
     { name = "httpx" },
     { name = "pandas" },
-    { name = "pandas-stubs" },
     { name = "typer" },
 ]
 
 [package.dev-dependencies]
 dev = [
     { name = "mypy" },
+    { name = "pandas-stubs" },
     { name = "pytest" },
     { name = "ruff" },
 ]
@@ -759,13 +759,13 @@ dev = [
 requires-dist = [
     { name = "httpx", specifier = ">=0.29.0" },
     { name = "pandas", specifier = ">=3.1.2" },
-    { name = "pandas-stubs", specifier = ">=3.1.2.261202" },
     { name = "typer", specifier = ">=0.29.5" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "mypy", specifier = ">=2.5.0" },
+    { name = "pandas-stubs", specifier = ">=3.1.2.261202" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "ruff", specifier = ">=0.17.8" },
 ]

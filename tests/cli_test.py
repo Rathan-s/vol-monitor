@@ -17,4 +17,4 @@ def test_latest() -> None:
 def test_invalid() -> None:
     with pytest.raises(typer.Exit) as exc_info:
         find_latest("ETH", root=test_dir)
-        assert exc_info.value.exit_code == 1
+    assert exc_info.value.exit_code == 1

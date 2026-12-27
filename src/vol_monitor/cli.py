@@ -47,16 +47,19 @@ def show(
     limit: int = 40,
     root: Path = Path(__file__).parents[2] / "data/raw",
 ) -> None:
+    if not root.exists():
+        logger.error("Target directory does not exits")
+        raise typer.Exit(code=2)
     latest = find_latest(currency=currency, root=root)
     try:
         data = get_raw_data(latest)
         good_rows, bad_rows = parse_data(data)
     except BrokenQuoteException as e:
         logger.error(e)
-        raise typer.Exit(code=2)
+        raise typer.Exit(code=3)
     if not good_rows:
         logger.error(BrokenQuoteException("No good rows in parsed data"))
-        raise typer.Exit(code=3)
+        raise typer.Exit(code=4)
     logger.info(
         f"Number of good rows: {len(good_rows)}, Number of bad rows: {len(bad_rows)}"
     )
