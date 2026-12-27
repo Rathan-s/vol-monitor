@@ -1,10 +1,9 @@
 from pathlib import Path
 
-import pandas as pd
 import pytest
 import typer
 
-from vol_monitor.cli import find_latest, rows_to_dataframe
+from vol_monitor.cli import find_latest
 
 test_dir = Path(__file__).parent / "test_data"
 
