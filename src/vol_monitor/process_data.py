@@ -52,10 +52,3 @@ def parse_data(
         except ValueError as e:
             bad_rows.append((option, BrokenQuoteException(e)))
     return output_list, bad_rows
-
-
-if __name__ == "__main__":
-    data = get_raw_data(
-        Path("/home/rathan/projects/vol-monitor/data/raw/BTC-2026-12-23_18:50:27.txt")
-    )
-    print(type(data[0]["last"]))
