@@ -2,7 +2,7 @@ import datetime
 from dataclasses import dataclass
 
 from .option_type import OptionType
-from .ticker_analysis import *
+from .ticker_analysis import get_currency, get_expiry, get_option_type, get_strike
 
 
 @dataclass(frozen=True)
