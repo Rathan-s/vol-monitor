@@ -116,7 +116,7 @@ def Theta(
     if option_type == OptionType.Call or option_type == OptionType.Put:
         return risk_free_rate * black_price(
             forward, strike, time_to_expiry, vol, option_type, risk_free_rate
-        ) - exp(-risk_free_rate * time_to_expiry) * forward * normal_cdf(
+        ) - exp(-risk_free_rate * time_to_expiry) * forward * normal_pdf(
             get_d_1(forward, strike, time_to_expiry, vol)
         ) * vol / (2 * sqrt(time_to_expiry))
     else:
