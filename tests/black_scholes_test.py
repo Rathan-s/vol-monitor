@@ -1,3 +1,5 @@
+from math import exp
+
 import pytest
 
 from vol_monitor.black_scholes import Delta, Gamma, Theta, Vega, black_price
@@ -161,4 +163,23 @@ def test_black_model(
             Theta(forward, strike, time_to_expiry, vol, option_type, risk_free_rate), 5
         )
         == theta
+    )
+
+
+parity = {(F, K, T, sigma, r) for F, K, T, sigma, _, r, _, _, _, _, _ in options}
+
+
+@pytest.mark.parametrize("forward,strike,time_to_expiry,vol,risk_free_rate", parity)
+def test_parity(
+    forward,
+    strike,
+    time_to_expiry,
+    vol,
+    risk_free_rate,
+):
+    price = lambda type: black_price(
+        forward, strike, time_to_expiry, vol, type, risk_free_rate
+    )
+    assert round(price(OptionType.Call) - price(OptionType.Put), 5) == round(
+        exp(-risk_free_rate * time_to_expiry) * (forward - strike), 5
     )
