@@ -16,7 +16,7 @@ def get_d_1(
     strike: float,
     time_to_expiry: float,
     vol: float,
-):
+) -> float:
     return (log(forward / strike) + 0.5 * vol * vol * time_to_expiry) / (
         vol * sqrt(time_to_expiry)
     )
@@ -32,10 +32,12 @@ def black_price(
 ) -> float:
     if forward <= 0 or strike <= 0:
         raise ValueError("Forward and strike must be strictly positive")
-    if time_to_expiry <= 0:
-        return 0.0
     if vol <= 0:
         raise ValueError("Volatility must be strictly positive")
+    if time_to_expiry <= 0 and option_type == OptionType.Call:
+        return max(forward - strike, 0)
+    if time_to_expiry <= 0 and option_type == OptionType.Put:
+        return max(strike - forward, 0)
     d_1 = get_d_1(forward, strike, time_to_expiry, vol)
     d_2 = d_1 - vol * sqrt(time_to_expiry)
     discount = exp(-risk_free_rate * time_to_expiry)
@@ -56,6 +58,10 @@ def Delta(
     option_type: OptionType,
     risk_free_rate: float = 0,
 ) -> float:
+    if time_to_expiry <= 0:
+        raise ValueError("Time to expiry must be positive for greeks")
+    if vol <= 0:
+        raise ValueError("Vol must be strictly positive")
     if option_type == OptionType.Call:
         return exp(-risk_free_rate * time_to_expiry) * normal_cdf(
             get_d_1(forward, strike, time_to_expiry, vol)
@@ -76,6 +82,10 @@ def Gamma(
     option_type: OptionType,
     risk_free_rate: float = 0,
 ) -> float:
+    if time_to_expiry <= 0:
+        raise ValueError("Time to expiry must be positive for greeks")
+    if vol <= 0:
+        raise ValueError("Vol must be strictly positive")
     if option_type == OptionType.Call or option_type == OptionType.Put:
         return (
             exp(-risk_free_rate * time_to_expiry)
@@ -94,6 +104,10 @@ def Vega(
     option_type: OptionType,
     risk_free_rate: float = 0,
 ) -> float:
+    if time_to_expiry <= 0:
+        raise ValueError("Time to expiry must be positive for greeks")
+    if vol <= 0:
+        raise ValueError("Vol must be strictly positive")
     if option_type == OptionType.Call or option_type == OptionType.Put:
         return (
             exp(-risk_free_rate * time_to_expiry)
@@ -113,6 +127,10 @@ def Theta(
     option_type: OptionType,
     risk_free_rate: float = 0,
 ) -> float:
+    if time_to_expiry <= 0:
+        raise ValueError("Time to expiry must be positive for greeks")
+    if vol <= 0:
+        raise ValueError("Vol must be strictly positive")
     if option_type == OptionType.Call or option_type == OptionType.Put:
         return risk_free_rate * black_price(
             forward, strike, time_to_expiry, vol, option_type, risk_free_rate

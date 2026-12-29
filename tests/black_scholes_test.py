@@ -5,14 +5,110 @@ from vol_monitor.option_type import OptionType
 
 options = {
     # (F, K, T, sigma, option_type, r, price, delta, gamma, vega, theta)
-    (100, 100, 0.25, 0.22, OptionType.Call, 0.045, 4.34, 0.52, 0.04, 19.69, -8.47),
-    (100, 100, 0.25, 0.22, OptionType.Put, 0.045, 4.34, -0.47, 0.04, 19.69, -8.47),
-    (120, 110, 0.5, 0.25, OptionType.Call, 0.04, 13.78, 0.71, 0.02, 28.03, -6.46),
-    (120, 110, 0.5, 0.25, OptionType.Put, 0.04, 3.98, -0.28, 0.02, 28.03, -6.85),
-    (80, 100, 1, 0.55, OptionType.Call, 0.04, 10.60, 0.43, 0.01, 30.40, -7.94),
-    (80, 100, 1, 0.55, OptionType.Put, 0.04, 29.82, -0.53, 0.01, 30.40, -7.17),
-    (50, 52, 0.1, 0.30, OptionType.Call, 0, 1.09, 0.36, 0.08, 5.90, -8.85),
-    (50, 52, 0.1, 0.30, OptionType.Put, 0, 3.09, -0.64, 0.08, 5.90, -8.85),
+    (
+        100,
+        100,
+        0.25,
+        0.22,
+        OptionType.Call,
+        0.045,
+        4.33709,
+        0.51609,
+        0.03581,
+        19.69416,
+        -8.47026,
+    ),
+    (
+        100,
+        100,
+        0.25,
+        0.22,
+        OptionType.Put,
+        0.045,
+        4.33709,
+        -0.47272,
+        0.03581,
+        19.69416,
+        -8.47026,
+    ),
+    (
+        120,
+        110,
+        0.5,
+        0.25,
+        OptionType.Call,
+        0.04,
+        13.77987,
+        0.70500,
+        0.01557,
+        28.03439,
+        -6.45740,
+    ),
+    (
+        120,
+        110,
+        0.5,
+        0.25,
+        OptionType.Put,
+        0.04,
+        3.97788,
+        -0.27520,
+        0.01557,
+        28.03439,
+        -6.84948,
+    ),
+    (
+        80,
+        100,
+        1,
+        0.55,
+        OptionType.Call,
+        0.04,
+        10.60465,
+        0.43043,
+        0.00864,
+        30.40311,
+        -7.93667,
+    ),
+    (
+        80,
+        100,
+        1,
+        0.55,
+        OptionType.Put,
+        0.04,
+        29.82044,
+        -0.53036,
+        0.00864,
+        30.40311,
+        -7.16804,
+    ),
+    (
+        50,
+        52,
+        0.1,
+        0.30,
+        OptionType.Call,
+        0,
+        1.09191,
+        0.35719,
+        0.07866,
+        5.89921,
+        -8.84881,
+    ),
+    (
+        50,
+        52,
+        0.1,
+        0.30,
+        OptionType.Put,
+        0,
+        3.09191,
+        -0.64281,
+        0.07866,
+        5.89921,
+        -8.84881,
+    ),
 }
 
 
@@ -38,31 +134,31 @@ def test_black_model(
             black_price(
                 forward, strike, time_to_expiry, vol, option_type, risk_free_rate
             ),
-            2,
+            5,
         )
         == price
     )
     assert (
         round(
-            Delta(forward, strike, time_to_expiry, vol, option_type, risk_free_rate), 2
+            Delta(forward, strike, time_to_expiry, vol, option_type, risk_free_rate), 5
         )
         == delta
     )
     assert (
         round(
-            Gamma(forward, strike, time_to_expiry, vol, option_type, risk_free_rate), 2
+            Gamma(forward, strike, time_to_expiry, vol, option_type, risk_free_rate), 5
         )
         == gamma
     )
     assert (
         round(
-            Vega(forward, strike, time_to_expiry, vol, option_type, risk_free_rate), 2
+            Vega(forward, strike, time_to_expiry, vol, option_type, risk_free_rate), 5
         )
         == vega
     )
     assert (
         round(
-            Theta(forward, strike, time_to_expiry, vol, option_type, risk_free_rate), 2
+            Theta(forward, strike, time_to_expiry, vol, option_type, risk_free_rate), 5
         )
         == theta
     )
