@@ -14,7 +14,6 @@ import json
 from pathlib import Path
 
 import httpx
-import pytest
 from typer.testing import CliRunner
 
 from vol_monitor.cli import app
