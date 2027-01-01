@@ -29,6 +29,7 @@ GOOD_REPLY = json.dumps(
                 "ask_price": 0.12,
                 "mid_price": 0.11,
                 "last": 0.11,
+                "underlying_price": 100,
             },
             {
                 "instrument_name": "BTC-25JUN27-120000-C",
@@ -36,6 +37,7 @@ GOOD_REPLY = json.dumps(
                 "ask_price": 0.07,
                 "mid_price": 0.06,
                 "last": None,
+                "underlying_price": 100,
             },
         ]
     }

@@ -35,6 +35,7 @@ def parse_data(
             return float(x) if x is not None else None
 
         try:
+            und = to_float(option.get("underlying_price", None))
             mid = to_float(option.get("mid_price", None))
             bid = to_float(option.get("bid_price", None))
             ask = to_float(option.get("ask_price", None))
@@ -47,6 +48,7 @@ def parse_data(
                 ask_price=ask,
                 last_price=last,
                 mid_price=mid,
+                underlying_price=und,
             )
             output_list.append(temp)
         except ValueError as e:

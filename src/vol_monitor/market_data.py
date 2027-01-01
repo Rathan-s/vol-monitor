@@ -10,6 +10,7 @@ class MarketData:
     ask: float | None
     last_price: float | None
     mid_price: float | None
+    underlying_price: float | None
 
     @classmethod
     def construct(
@@ -19,13 +20,18 @@ class MarketData:
         ask_price: float | None,
         last_price: float | None,
         mid_price: float | None,
+        underlying_price: float | None,
     ) -> "MarketData":
         option = OptionData.from_ticker(ticker=ticker)
-        return cls(option, bid_price, ask_price, last_price, mid_price)
+        return cls(
+            option, bid_price, ask_price, last_price, mid_price, underlying_price
+        )
 
     def __post_init__(self) -> None:
         if self.bid is None and self.ask is None and self.mid_price is None:
             raise ValueError("Atleast one of mid, ask and bid must be a valid value")
+        if self.underlying_price is None:
+            raise ValueError("Must have valid underlying price")
         if (
             isinstance(self.bid, float | int)
             and isinstance(self.ask, float | int)
